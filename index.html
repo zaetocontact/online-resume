@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Resume | ธนพล แย้มแสง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --accent: #06b6d4;
+      --hero-bg-1: #0f172a;
+      --hero-bg-2: #1e293b;
+      --hero-bg-3: #312e81;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Prompt", "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* Sticky Top Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #f8fafc;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22d3ee, #818cf8);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-family: "Inter", "Prompt", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: #ffffff;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(79, 70, 229, 0.45);
+    }
+
+    .print-btn {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease;
+    }
+
+    .print-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 28px auto 48px;
+      padding: 0 20px;
+    }
+
+    .resume-shell {
+      background: var(--surface);
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    /* Hero Header */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--hero-bg-1) 0%, var(--hero-bg-2) 52%, var(--hero-bg-3) 100%);
+      color: #f8fafc;
+      padding: 44px 40px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.28) 0%, transparent 70%);
+      top: -120px;
+      right: -80px;
+      pointer-events: none;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 154px;
+      height: 154px;
+      min-width: 154px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #22d3ee, #818cf8);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      z-index: 1;
+    }
+
+    .avatar-wrap img,
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      border: 4px solid #0f172a;
+      background: #1e293b;
+    }
+
+    .avatar-fallback {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-family: "Inter", sans-serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #e0e7ff;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #312e81, #0f172a);
+    }
+
+    .hero-info {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+    }
+
+    .hero-info h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+      max-width: 680px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .badge-primary {
+      background: rgba(99, 102, 241, 0.25);
+      border: 1px solid rgba(165, 180, 252, 0.4);
+      color: #e0e7ff;
+    }
+
+    .badge-cyan {
+      background: rgba(6, 182, 212, 0.2);
+      border: 1px solid rgba(103, 232, 249, 0.4);
+      color: #cffafe;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.92rem;
+    }
+
+    .contact-link {
+      color: #e2e8f0;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.2s ease;
+    }
+
+    .contact-link:hover {
+      color: #67e8f9;
+    }
+
+    /* Content Layout */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 0;
+    }
+
+    .sidebar {
+      background: var(--surface-soft);
+      padding: 32px 26px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .main-col {
+      padding: 32px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #e0e7ff;
+      letter-spacing: 0.01em;
+    }
+
+    .section-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #eef2ff, #cffafe);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    /* Education */
+    .edu-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .edu-uni {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .edu-degree {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .edu-meta {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    .edu-meta li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .edu-meta li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .gpa-pill {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-family: "Inter", sans-serif;
+    }
+
+    .course-box {
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+
+    .course-box strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .course-box span {
+      color: var(--text-muted);
+    }
+
+    /* Skills */
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .skill-group-title {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .tag-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      font-size: 0.79rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .lang-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .lang-level {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: #eef2ff;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    /* Objective */
+    .objective-box {
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 14px 14px 0;
+      padding: 16px 18px;
+      color: #1e293b;
+      font-size: 0.95rem;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.08);
+      border-color: #c7d2fe;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .project-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tech-pill {
+      font-family: "Inter", "Prompt", sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: #ecfeff;
+      color: #0e7490;
+      border: 1px solid #a5f3fc;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .bullet-list {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .bullet-list li + li {
+      margin-top: 4px;
+    }
+
+    /* Activities Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 14px;
+      align-items: start;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .year-badge {
+      background: #1e293b;
+      color: #f8fafc;
+      font-family: "Inter", "Prompt", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 5px 8px;
+      border-radius: 10px;
+    }
+
+    .timeline-desc {
+      font-size: 0.92rem;
+      color: #334155;
+    }
+
+    /* Footer */
+    .resume-footer {
+      text-align: center;
+      padding: 18px 20px;
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 36px 24px;
+      }
+
+      .hero-badges,
+      .contact-row {
+        justify-content: center;
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 26px 22px;
+      }
+
+      .main-col {
+        padding: 26px 22px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        margin: 16px auto 32px;
+        padding: 0 12px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .year-badge {
+        width: fit-content;
+        padding: 4px 12px;
+      }
+
+      .print-label {
+        display: none;
+      }
+    }
+
+    /* Print / Save PDF */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .topbar {
+        display: none;
+      }
+
+      .container {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+      }
+
+      .resume-shell {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+      }
+
+      .hero {
+        padding: 28px 28px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .project-card,
+      .timeline-item,
+      .edu-card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+
+      .gpa-pill,
+      .year-badge,
+      .tech-pill,
+      .lang-level {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Online Resume</span>
+      </div>
+      <div class="toolbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button
+            id="btn-th"
+            class="lang-btn active"
+            type="button"
+            onclick="setLanguage('th')"
+            aria-pressed="true"
+          >
+            TH
+          </button>
+          <button
+            id="btn-en"
+            class="lang-btn"
+            type="button"
+            onclick="setLanguage('en')"
+            aria-pressed="false"
+          >
+            EN
+          </button>
+        </div>
+        <button class="print-btn" type="button" onclick="window.print()" aria-label="Print or save PDF">
+          <span aria-hidden="true">🖨️</span>
+          <span class="print-label" data-i18n="printBtn">บันทึก PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Resume Content -->
+  <main class="container">
+    <article class="resume-shell">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="avatar-wrap">
+          <!-- ไฟล์รูปโปรไฟล์ตรงกับ profile.jpeg ที่อัปโหลดขึ้น GitHub -->
+          <img
+            id="profileImg"
+            src="profile.jpeg"
+            alt="ธนพล แย้มแสง"
+            onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
+          />
+          <div id="avatarFallback" class="avatar-fallback" aria-hidden="true">TY</div>
+        </div>
+
+        <div class="hero-info">
+          <h1 data-i18n="name">ธนพล แย้มแสง</h1>
+          <p class="hero-subtitle" data-i18n="subtitle"></p>
+
+          <div class="hero-badges">
+            <span class="badge badge-primary" data-i18n="targetRole"></span>
+            <span class="badge badge-cyan" data-i18n="availability"></span>
+          </div>
+
+          <div class="contact-row">
+            <a class="contact-link" href="tel:0627641674">
+              <span aria-hidden="true">📞</span>
+              <span>062-7641674</span>
+            </a>
+            <a class="contact-link" href="mailto:zaetocontact@gmail.com">
+              <span aria-hidden="true">✉️</span>
+              <span>zaetocontact@gmail.com</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Column Body -->
+      <div class="content-grid">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <!-- Education -->
+          <section>
+            <h2 class="section-title">
+              <span class="section-icon" aria-hidden="true">🎓</span>
+              <span data-i18n="eduHeading"></span>
+            </h2>
+            <div class="edu-card">
+              <div class="edu-uni" data-i18n="university"></div>
+              <div class="edu-degree" data-i18n="degree"></div>
+              <ul class="edu-meta">
+                <li>
+                  <span data-i18n="gradLabel"></span>
+                  <strong data-i18n="gradYear"></strong>
+                </li>
+                <li>
+                  <span data-i18n="gpaLabel"></span>
+                  <span class="gpa-pill">3.41</span>
+                </li>
+              </ul>
+              <div class="course-box">
+                <strong data-i18n="coursesLabel"></strong>
+                <span data-i18n="coursesValue"></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Technical Skills -->
+          <section>
+            <h2 class="section-title">
+              <span class="section-icon" aria-hidden="true">💻</span>
+              <span data-i18n="skillsHeading"></span>
+            </h2>
+            <div id="skillsGrid" class="skills-list"></div>
+          </section>
+
+          <!-- Languages -->
+          <section>
+            <h2 class="section-title">
+              <span class="section-icon" aria-hidden="true">🌐</span>
+              <span data-i18n="langHeading"></span>
+            </h2>
+            <div id="langList" class="lang-card"></div>
+          </section>
+        </aside>
+
+        <!-- Main Column -->
+        <div class="main-col">
+          <!-- Career Objective -->
+          <section>
+            <h2 class="section-title">
+              <span class="section-icon" aria-hidden="true">🎯</span>
+              <span data-i18n="objHeading"></span>
+            </h2>
+            <div class="objective-box" data-i18n="objective"></div>
+          </section>
+
+          <!-- Academic Projects -->
+          <section>
+            <h2 class="section-title">
+              <span class="section-icon" aria-hidden="true">🚀</span>
+              <span data-i18n="projHeading"></span>
+            </h2>
+            <div id="projectsList" class="projects-grid"></div>
+          </section>
+
+          <!-- Activities & Certifications -->
+          <section>
+            <h2 class="section-title">
+              <span class="section-icon" aria-hidden="true">🏆</span>
+              <span data-i18n="actHeading"></span>
+            </h2>
+            <div id="activitiesList" class="timeline"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="resume-footer" data-i18n="footerText"></footer>
+    </article>
+  </main>
+
+  <script>
+    const resumeData = {
+      th: {
+        pageTitle: "Online Resume | ธนพล แย้มแสง",
+        printBtn: "บันทึก PDF",
+        name: "ธนพล แย้มแสง",
+        subtitle:
+          "นักศึกษาฝึกงาน / สหกิจศึกษา สาขาวิชาวิทยาการคอมพิวเตอร์ (Software Developer / Data Analyst Intern)",
+        targetRole: "ตำแหน่งเป้าหมาย: Game Developer",
+        availability: "พร้อมปฏิบัติงาน: 22 มี.ค. 2570 – 3 ก.ย. 2570 (สหกิจศึกษา)",
+        eduHeading: "ประวัติการศึกษา",
+        university: "มหาวิทยาลัยเทคโนโลยีราชมงคลตะวันออก วิทยาเขตบางพระ",
+        degree: "วิทยาศาสตรบัณฑิต (วท.บ.) สาขาวิชาวิทยาการคอมพิวเตอร์ คณะวิทยาศาสตร์และเทคโนโลยี",
+        gradLabel: "คาดว่าจะสำเร็จการศึกษา",
+        gradYear: "2570",
+        gpaLabel: "เกรดเฉลี่ยสะสม (GPAX)",
+        coursesLabel: "รายวิชาที่เกี่ยวข้อง",
+        coursesValue: "Web Application Development, C, Python",
+        skillsHeading: "ทักษะทางเทคนิค",
+        langHeading: "ทักษะเสริมและภาษา",
+        objHeading: "เป้าหมายการฝึกงาน",
+        objective:
+          "นักศึกษาสาขาวิทยาการคอมพิวเตอร์ที่มีความสนใจอย่างมากในการพัฒนาเกมและการตัดต่อวิดีโอ ปัจจุบันกำลังพัฒนาทักษะพื้นฐานด้านการเขียนโปรแกรม IoT และการสร้างแอปพลิเคชันแบบโต้ตอบ มีประสบการณ์ในการสร้างโปรเจกต์ขนาดเล็กที่สามารถโต้ตอบกับผู้ใช้งานได้ พร้อมเรียนรู้เทคโนโลยีใหม่ ๆ พัฒนาทักษะการแก้ไขปัญหา และทำงานร่วมกับทีมพัฒนา โดยกำลังมองหาโอกาสฝึกงานในตำแหน่ง Game Developer",
+        projHeading: "โครงงานและผลงานทางวิชาการ",
+        actHeading: "กิจกรรมและการอบรม",
+        footerText: "© 2026 ธนพล แย้มแสง | Online Resume (TH / EN)",
+        skills: [
+          { group: "ภาษาโปรแกรม", items: ["Python", "C", "HTML", "JavaScript", "CSS"] },
+          { group: "เว็บและเฟรมเวิร์ก", items: ["Local website"] },
+          { group: "ฐานข้อมูลและคลาวด์", items: ["SQL", "Google Drive"] },
+          { group: "เครื่องมือพัฒนา", items: ["Visual Studio Code", "Wokwi", "Flutter", "DartPad"] },
+          { group: "เครื่องมือ AI", items: ["Claude AI", "ChatGPT", "Gemini AI"] },
+          { group: "Embedded & IoT (Basic)", items: ["ESP microcontroller", "IoT fundamentals"] },
+          {
+            group: "Design & Video",
+            items: ["Canva (Good)", "CapCut (Good)", "ibisPaint X (Basic)", "Figma", "MIT App Inventor"],
+          },
+          { group: "การวิเคราะห์ข้อมูล", items: ["Data flow diagram"] },
+        ],
+        languages: [
+          { name: "ภาษาไทย", level: "Native" },
+          { name: "ภาษาอังกฤษ", level: "Basic" },
+        ],
+        projects: [
+          {
+            title: "1. ระบบควบคุมไฟด้วยท่าทางมือ (IoT)",
+            stack: ["ESP32", "Wokwi"],
+            bullets: [
+              "ใช้กล้องรับภาพท่าทางมือเพื่อกำหนดคำสั่งควบคุมไฟ",
+              "กำหนดสีไฟตามจำนวน/ท่าทางนิ้วมือ เช่น 1 นิ้ว = สีแดง, 2 นิ้ว = สีขาว และกำมือ = ปิดไฟ",
+            ],
+          },
+          {
+            title: "2. เกมตอบคำถามคณิตศาสตร์ (Math Quiz Game)",
+            stack: ["Dart", "DartPad"],
+            bullets: [
+              "พัฒนาเกมคณิตศาสตร์ด้วยโจทย์บวก ลบ คูณ และหาร โดยสุ่มตัวเลข 1 หลัก",
+              "มีคำถามทั้งหมด 10 ข้อ ตรวจคำตอบและสะสมคะแนนเมื่อตอบถูก",
+            ],
+          },
+          {
+            title: "3. เกมจับคู่ภาพกับคำศัพท์ภาษาอังกฤษ",
+            stack: ["MIT App Inventor"],
+            bullets: [
+              "พัฒนาเกมจับคู่ภาพจำนวน 5 ภาพกับคำศัพท์ภาษาอังกฤษ โดยแต่ละภาพมีคำตอบได้หลายคำ",
+              "ระบบให้คะแนนเมื่อตอบถูก และไม่ให้คะแนนเมื่อตอบผิด",
+            ],
+          },
+        ],
+        activities: [
+          {
+            year: "2569",
+            desc: "ดำรงตำแหน่งอุปนายก สโมสรนักศึกษาของมหาวิทยาลัย",
+          },
+          {
+            year: "2567",
+            desc: "เข้าร่วมการแข่งขัน RoV Valor City 2024 ทัวร์นาเมนต์อีสปอร์ตเกม RoV ระดับมือสมัครเล่นทั่วประเทศไทย",
+          },
+          {
+            year: "2565",
+            desc: "ผ่านการอบรม NBI YOUTH โครงการพัฒนาศักยภาพเยาวชนไทยภายใต้การดำเนินงานของสถาบันการสร้างชาติ (Nation-Building Institute - NBI) ที่เน้นสร้างเยาวชนให้มีคุณสมบัติ “ดี เก่ง กล้า” และทำโครงการแก้ปัญหาเพื่อสังคมจริง",
+          },
+        ],
+      },
+      en: {
+        pageTitle: "Online Resume | Thanaphon Yaemsaeng",
+        printBtn: "Save PDF",
+        name: "Thanaphon Yaemsaeng",
+        subtitle:
+          "Computer Science Student – Internship / Cooperative Education (Software Developer / Data Analyst Intern)",
+        targetRole: "Position: Game Developer",
+        availability: "Available: 22 Mar 2027 – 3 Sep 2027 (Cooperative Education)",
+        eduHeading: "EDUCATION",
+        university: "Rajamangala University of Technology Tawan-ok, Bang Phra Campus",
+        degree: "Bachelor of Science (B.Sc.), Major in Computer Science, Faculty of Science and Technology",
+        gradLabel: "Expected graduation",
+        gradYear: "2027",
+        gpaLabel: "Cumulative GPA (GPAX)",
+        coursesLabel: "Relevant Courses",
+        coursesValue: "Web Application Development, C, Python",
+        skillsHeading: "TECHNICAL SKILLS",
+        langHeading: "ADDITIONAL SKILLS & LANGUAGES",
+        objHeading: "CAREER OBJECTIVE",
+        objective:
+          "Computer Science student with a strong interest in game development and video editing. Currently building foundational programming skills in IoT and interactive application development. Experienced in building small projects that interact with users. Eager to learn new technologies, strengthen problem-solving skills, and collaborate with development teams. Currently seeking an internship as a Game Developer.",
+        projHeading: "ACADEMIC PROJECTS",
+        actHeading: "ACTIVITIES & CERTIFICATIONS",
+        footerText: "© 2026 Thanaphon Yaemsaeng | Online Resume (TH / EN)",
+        skills: [
+          { group: "Programming Languages", items: ["Python", "C", "HTML", "JavaScript", "CSS"] },
+          { group: "Web & Frameworks", items: ["Local websites"] },
+          { group: "Databases & Cloud", items: ["SQL", "Google Drive"] },
+          { group: "Development Tools", items: ["Visual Studio Code", "Wokwi", "Flutter", "DartPad"] },
+          { group: "AI Tools", items: ["Claude", "ChatGPT", "Gemini"] },
+          { group: "Embedded & IoT (Basic)", items: ["ESP microcontrollers", "IoT fundamentals"] },
+          {
+            group: "Design & Video",
+            items: ["Canva (Good)", "CapCut (Good)", "ibisPaint X (Basic)", "Figma", "MIT App Inventor"],
+          },
+          { group: "Data Analysis", items: ["Data flow diagram"] },
+        ],
+        languages: [
+          { name: "Thai", level: "Native" },
+          { name: "English", level: "Basic" },
+        ],
+        projects: [
+          {
+            title: "1. Hand-Gesture Light Control System (IoT)",
+            stack: ["ESP32", "Wokwi"],
+            bullets: [
+              "Uses a camera to capture hand gestures and translate them into lighting commands",
+              "Sets the light color by finger count or gesture, e.g., 1 finger = red, 2 fingers = white, closed fist = lights off",
+            ],
+          },
+          {
+            title: "2. Math Quiz Game",
+            stack: ["Dart", "DartPad"],
+            bullets: [
+              "Developed a math game with addition, subtraction, multiplication, and division questions using randomly generated single-digit numbers",
+              "Includes 10 questions in total; checks answers and accumulates points for each correct answer",
+            ],
+          },
+          {
+            title: "3. Picture-to-English-Vocabulary Matching Game",
+            stack: ["MIT App Inventor"],
+            bullets: [
+              "Developed a game that matches 5 pictures with English vocabulary words, where each picture can have multiple correct answers",
+              "Awards points for correct answers and none for incorrect answers",
+            ],
+          },
+        ],
+        activities: [
+          {
+            year: "2026",
+            desc: "Joined the university student club as Vice President.",
+          },
+          {
+            year: "2024",
+            desc: "Participated in the RoV Valor City 2024, an esports tournament for RoV at the amateur level, held nationwide in Thailand.",
+          },
+          {
+            year: "2022",
+            desc: "Completed the NBI YOUTH program, a Thai youth development initiative run by the Nation-Building Institute (NBI), which aims to develop young people who are “good, capable, and courageous” and to carry out real projects that solve social problems.",
+          },
+        ],
+      },
+    };
+
+    function renderLanguage(lang) {
+      const data = resumeData[lang] || resumeData.th;
+      document.documentElement.lang = lang;
+      document.title = data.pageTitle;
+
+      // Update active button state
+      const btnTh = document.getElementById("btn-th");
+      const btnEn = document.getElementById("btn-en");
+      btnTh.classList.toggle("active", lang === "th");
+      btnEn.classList.toggle("active", lang === "en");
+      btnTh.setAttribute("aria-pressed", lang === "th" ? "true" : "false");
+      btnEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+
+      // Update image alt text
+      document.getElementById("profileImg").alt = data.name;
+
+      // Update simple text fields
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (Object.prototype.hasOwnProperty.call(data, key)) {
+          el.textContent = data[key];
+        }
+      });
+
+      // Render skills
+      document.getElementById("skillsGrid").innerHTML = data.skills
+        .map(
+          (skill) => `
+          <div>
+            <div class="skill-group-title">${skill.group}</div>
+            <div class="tag-wrap">
+              ${skill.items.map((item) => `<span class="tag">${item}</span>`).join("")}
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      // Render languages
+      document.getElementById("langList").innerHTML = data.languages
+        .map(
+          (l) => `
+          <div class="lang-item">
+            <span>${l.name}</span>
+            <span class="lang-level">${l.level}</span>
+          </div>
+        `
+        )
+        .join("");
+
+      // Render projects
+      document.getElementById("projectsList").innerHTML = data.projects
+        .map(
+          (p) => `
+          <div class="project-card">
+            <div class="project-header">
+              <div class="project-title">${p.title}</div>
+              <div class="tech-stack">
+                ${p.stack.map((tech) => `<span class="tech-pill">${tech}</span>`).join("")}
+              </div>
+            </div>
+            <ul class="bullet-list">
+              ${p.bullets.map((b) => `<li>${b}</li>`).join("")}
+            </ul>
+          </div>
+        `
+        )
+        .join("");
+
+      // Render activities
+      document.getElementById("activitiesList").innerHTML = data.activities
+        .map(
+          (a) => `
+          <div class="timeline-item">
+            <div class="year-badge">${a.year}</div>
+            <div class="timeline-desc">${a.desc}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function setLanguage(lang) {
+      renderLanguage(lang);
+      try {
+        localStorage.setItem("resumeLang", lang);
+      } catch (e) {}
+    }
+
+    // Initialize language (default: TH)
+    let initialLang = "th";
+    try {
+      const saved = localStorage.getItem("resumeLang");
+      if (saved === "en" || saved === "th") initialLang = saved;
+    } catch (e) {}
+    renderLanguage(initialLang);
+  </script>
+</body>
+</html>
